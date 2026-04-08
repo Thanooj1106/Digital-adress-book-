@@ -20,7 +20,6 @@ Contact contacts[MAX_CONTACTS];
 int contact_count = 0;
 int next_id = 1;
 
-/* ------------------ Function Declarations ------------------ */
 void loadContacts();
 void saveContacts();
 void createBackup();
@@ -36,7 +35,6 @@ int getChoice();
 void clearInputBuffer();
 int str_case_contains(const char *text, const char *pattern);
 
-/* ------------------ Utility ------------------ */
 void clearInputBuffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
@@ -57,7 +55,6 @@ int str_case_contains(const char *text, const char *pattern) {
     return strstr(t, p) != NULL;
 }
 
-/* ------------------ File Operations ------------------ */
 void loadContacts() {
     FILE *fp = fopen(CONTACTS_FILE, "rb");
     if (!fp) {
@@ -122,7 +119,6 @@ void createBackup() {
     printf("Backup created: %s (%d contacts)\n", filename, count);
 }
 
-/* ------------------ Contact Operations ------------------ */
 void addContact() {
     if (contact_count >= MAX_CONTACTS) {
         printf("Maximum %d contacts reached!\n", MAX_CONTACTS);
@@ -279,11 +275,10 @@ void deleteContact() {
     }
 }
 
-/* ------------------ Sorting & View ------------------ */
 int compareNames(const void *a, const void *b) {
     const Contact *c1 = (const Contact *)a;
     const Contact *c2 = (const Contact *)b;
-    return stricmp(c1->name, c2->name);  /* Dev-C++ / Windows has stricmp */
+    return stricmp(c1->name, c2->name);  
 }
 
 void sortContacts() {
@@ -310,7 +305,6 @@ void viewContacts() {
     }
 }
 
-/* ------------------ Menu ------------------ */
 void displayMenu() {
     printf("\n================= Digital Address Book =================\n");
     printf("Total Contacts: %d / %d   Next ID: %d\n", contact_count, MAX_CONTACTS, next_id);
@@ -332,7 +326,6 @@ int getChoice() {
     return choice;
 }
 
-/* ------------------ Main ------------------ */
 int main() {
     int choice;
     printf("Initializing Digital Address Book...\n");
